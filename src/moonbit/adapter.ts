@@ -35,7 +35,11 @@ async function loadMoonbitModule(): Promise<MoonbitModule | null> {
   try {
     console.log('Moonbitモジュールのロードを試みています...');
     // 動的インポートを使用してMoonbitモジュールを読み込む
-    const module = await import('../../moonbit/target/js/release/build/hacknslash.js');
+    const moduleUrl = new URL(
+      '../../moonbit/_build/js/release/build/hacknslash.js',
+      import.meta.url
+    );
+    const module = await import(/* @vite-ignore */ moduleUrl.href);
     console.log('Moonbitモジュールが正常にロードされました');
     return module as MoonbitModule;
   } catch (error) {
