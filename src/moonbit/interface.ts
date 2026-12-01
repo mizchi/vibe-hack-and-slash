@@ -44,7 +44,11 @@ export async function loadMoonbitModule(): Promise<MoonbitModule | null> {
   try {
     // Moonbitから生成されたJavaScriptファイルをインポート
     // 実際のパスは、Moonbitのビルド出力に応じて調整が必要
-    const module = await import('../../moonbit/target/js/release/hacknslash.js');
+    const moduleUrl = new URL(
+      '../../moonbit/_build/js/release/build/hacknslash.js',
+      import.meta.url
+    );
+    const module = await import(/* @vite-ignore */ moduleUrl.href);
     return module as MoonbitModule;
   } catch (error) {
     console.warn('Moonbitモジュールの読み込みに失敗しました:', error);

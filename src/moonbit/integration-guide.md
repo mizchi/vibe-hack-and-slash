@@ -18,12 +18,12 @@ This guide describes how to integrate Moonbit-compiled JavaScript with the TypeS
 
 3. **Build Configuration**: Set up Moonbit build for JS target
    - Build script at `moonbit/build.sh`
-   - Configuration in `moonbit/moon.mod.json`
+   - Configuration in `moonbit/moon.mod`
 
 ### ✅ Recently Completed
 1. **JavaScript Generation**: Successfully configured Moonbit to generate JavaScript
    - Added `moon.pkg.json` with export configuration
-   - JavaScript files are generated at `moonbit/target/js/release/build/hacknslash.js`
+   - JavaScript files are generated at `moonbit/_build/js/release/build/hacknslash.js`
    - TypeScript declarations are also generated
 
 2. **Module Loading**: Implemented dynamic module loading

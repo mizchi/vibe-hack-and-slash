@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build the MoonBit bindings
+        run: bash moonbit/build.sh
+      - name: Verify the JavaScript bindings
+        run: |
+          node --input-type=module <<'JS'
+          import { strict as assert } from "node:assert";
+          import * as game from "./moonbit/_build/js/release/build/hacknslash.js";
+          assert.equal(JSON.parse(game.test_connection()).status, "connected");
+          assert.equal(JSON.parse(game.create_new_player('名前 "例"', "Warrior")).name, '名前 "例"');
+          const item = game.generate_item_for_js("Iron Sword", 10, "Common");
+          assert.equal(game.get_item_name_js(item), "Iron Sword Lv.10");
+          assert.ok(Array.isArray(game.get_item_stats_js(item)));
+          assert.ok(game.get_item_stats_js(item).length > 0);
+          JS
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test

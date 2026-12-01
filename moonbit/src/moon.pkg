@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/random",
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
